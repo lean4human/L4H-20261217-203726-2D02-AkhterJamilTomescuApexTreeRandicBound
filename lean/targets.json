@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627",
-      "source": {
-        "revision": "3deed23d561f35d2b571842eda445907e3814df8",
-        "path": "README.md",
-        "sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce",
-        "authors": [
-          "Naveed Akhter",
-          "Muhammad Kamran Jamil",
-          "Ioan Tomescu"
-        ],
-        "locator": "arXiv:1512.02127v1, Section 2, Conjecture 1, p. 5.",
-        "prior_credit": "Akhter, Jamil, and Tomescu posed Conjecture 1. Trureturing issue #44934 records a written refutation and credits GPT Pro with the construction. The pinned Trureturing Lean development formalizes the same family."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 2$ and $n\\ge 4k-1$ be integers. For every finite connected simple $k$-apex tree $G$ on $n$ vertices, Akhter, Jamil, and Tomescu conjectured\n$$\nR(G)\\le \\frac n2-\\frac{5-2\\sqrt6}{6}.\n$$\nEquality holds if and only if $G\\in\\widetilde{\\mathcal G}_k^n$.",
@@ -37,7 +23,45 @@
           "title": "Akhter–Jamil–Tomescu 的 k-顶树兰迪奇指数猜想",
           "value": "准确记录上界及其等号刻画。对于猜想允许的每个顶点删除数，Trureturing 的证明都在允许的最小阶数上构造反例，核实其最小删除数，并证明其指数严格超过猜想上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The target includes n = 4k − 1, starting at n = 7 when k = 2. The smaller-deletion quantifier includes the empty set and ranges over all smaller vertex sets. The degree test in the equality family applies to every vertex, and the cardinality test counts exactly two unordered edges.",
+        "correspondence": {
+          "conclusion": "R(G) ≤ n/2 − (5 − 2√6)/6, with equality if and only if every vertex has degree two or three and exactly two edges join vertices of unequal degrees.",
+          "correspondence": "The Lean target obtains n from Fintype.card V, uses Mathlib SimpleGraph and induced subgraphs, and places the inequality and the equality biconditional in a conjunction under the same hypotheses.",
+          "definitions": "A k-apex tree has minimum vertex-deletion size k among induced tree complements. The Randić index counts each unordered edge once with the reciprocal square root of its degree product.",
+          "hypotheses": "Every finite connected simple graph G of order n satisfying k ≥ 2, n ≥ 4k − 1, and the k-apex condition.",
+          "reviewer": "site-review-FElFTsRi_qqxLATwfT7oN3R-f5-YjVMex9nYGk6pPsg",
+          "scope": "Frozen 2D02 revision 1 is the complete positive statement of Conjecture 1. The stored English and Simplified Chinese readings present that statement. [Frozen README](https://github.com/lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound/blob/3deed23d561f35d2b571842eda445907e3814df8/README.md) [Frozen Lean target](https://github.com/lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound/blob/3deed23d561f35d2b571842eda445907e3814df8/lean/targets/proposition/Target.lean)",
+          "source_statement": "Akhter, Jamil, and Tomescu state Conjecture 1 in Section 2, p. 5 of arXiv:1512.02127v1. Section 1, pp. 1–2 fixes the graph and index conventions. The opening of Section 2, p. 4 defines the equality family. [Conjecture 1](https://arxiv.org/pdf/1512.02127v1#page=5) [Graph and index definitions](https://arxiv.org/pdf/1512.02127v1#page=2) [Equality family](https://arxiv.org/pdf/1512.02127v1#page=4)"
+        },
+        "dependencies": "The frozen target imports Mathlib. The paper supplies the original conjecture and definitions. The written construction and pinned formal theorem supply evidence for the negation. [Written refutation](https://github.com/the-omega-institute/trureturing/issues/44934) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/BoundedDegree/AkhterApexRandicRefutation.lean#L489-L521)",
+        "domains": "The finite vertex type V carries explicit Fintype and DecidableEq instances. Each simple graph carries an explicit DecidableRel instance for adjacency. Every finite vertex set can be relabeled onto Fin n, preserving all the graph quantities in the statement. The bounds on n and k put both in the natural-number range, and the index and bound take values in ℝ.",
+        "evidence": {
+          "audit_sha256": "87dfc4436c7aeafe84707f21ef41f6bd88954d938a132c24457158178d4c0b82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "543d4fb0943a214ca6aec6982f908a0e47fa4611d7ebcdc000bc0b80c4be31c3"
+        },
+        "nonvacuity": "At each k ≥ 2 the cited family is connected, has minimum tree-deletion size k, realizes the minimum order, and strictly exceeds the proposed bound. The degree-profile side is realized at k = 2 and n = 7 by replacing one edge of K₄ with a path that inserts three vertices.",
+        "preparer": "site-publication-3deed23d561f35d2b571842eda445907e3814df8",
+        "reviewer": "site-review-FElFTsRi_qqxLATwfT7oN3R-f5-YjVMex9nYGk6pPsg",
+        "source_sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce",
+        "target_digest": "33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627"
+      },
+      "source": {
+        "authors": [
+          "Naveed Akhter",
+          "Muhammad Kamran Jamil",
+          "Ioan Tomescu"
+        ],
+        "locator": "arXiv:1512.02127v1, Section 2, Conjecture 1, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Akhter, Jamil, and Tomescu posed Conjecture 1. Trureturing issue #44934 records a written refutation and credits GPT Pro with the construction. The pinned Trureturing Lean development formalizes the same family.",
+        "revision": "3deed23d561f35d2b571842eda445907e3814df8",
+        "sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce"
+      },
+      "state": "ready",
+      "target_digest": "33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627"
     }
   }
 }
