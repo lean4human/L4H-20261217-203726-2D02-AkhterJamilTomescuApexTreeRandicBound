@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 2$ and $n\\ge 4k-1$ be integers. For every finite connected simple $k$-apex tree $G$ on $n$ vertices, Akhter, Jamil, and Tomescu conjectured\n$$\nR(G)\\le \\frac n2-\\frac{5-2\\sqrt6}{6}.\n$$\nEquality holds if and only if $G\\in\\widetilde{\\mathcal G}_k^n$.",
+      "id": "graph-domain-and-conjecture",
+      "lean_fragment": "/-- The bound and equality characterization as stated in Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (k : ℕ), 2 ≤ k → 4 * k - 1 ≤ Fintype.card V →\n    G.Connected → isRandicKApexTree G k →\n    randicApexIndex G ≤ randicApexBound (Fintype.card V) ∧\n      (randicApexIndex G = randicApexBound (Fintype.card V) ↔ randicApexEqualityProfile G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph $G$ is a $k$-apex tree if some set of exactly $k$ vertices has an induced tree on its complement and every set of fewer than $k$ vertices fails this condition. The smaller sets include the empty set.",
+      "id": "minimum-vertex-deletion",
+      "lean_fragment": "/-- Vertex deletion is the induced graph on the complement of the removed set. -/\nabbrev randicApexDelete {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (removed : Finset V) :=\n  G.induce (↑(removedᶜ) : Set V)\n\n/-- The source paper's deletion-minimality condition. -/\ndef isRandicKApexTree {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  (∃ S : Finset V, S.card = k ∧ (randicApexDelete G S).IsTree) ∧\n    ∀ S : Finset V, S.card < k → ¬ (randicApexDelete G S).IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $d_G(v)$ the degree of $v$ in $G$, the Randić index is\n$$\nR(G)=\\sum_{\\{u,v\\}\\in E(G)}\\frac{1}{\\sqrt{d_G(u)d_G(v)}}.\n$$\nThe sum counts each unordered edge once.",
+      "id": "randic-index-and-bound",
+      "lean_fragment": "/-- Each unordered edge contributes the reciprocal square root of the product\nof its endpoint degrees. -/\nnoncomputable def randicApexEdgeWeight {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Sym2 V → ℝ :=\n  Sym2.lift ⟨fun u v => 1 / Real.sqrt ((G.degree u : ℝ) * G.degree v),\n    fun u v => by dsimp only; rw [mul_comm]⟩\n\nnoncomputable def randicApexIndex {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  ∑ e ∈ G.edgeFinset, randicApexEdgeWeight G e\n\nnoncomputable def randicApexBound (n : ℕ) : ℝ :=\n  (n : ℝ) / 2 - (5 - 2 * Real.sqrt 6) / 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family $\\widetilde{\\mathcal G}_k^n$ consists of the $k$-apex trees on $n$ vertices in which every vertex has degree two or three and exactly two edges have endpoints of different degrees.",
+      "id": "equality-profile",
+      "lean_fragment": "/-- The equality profile in the paper, within the domain of connected\n`k`-apex trees of the specified order. -/\ndef randicApexEqualityProfile {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  (∀ v, G.degree v = 2 ∨ G.degree v = 3) ∧\n    letI : DecidablePred (fun e : Sym2 V =>\n      Sym2.lift ⟨fun u v => G.degree u ≠ G.degree v,\n        fun _ _ => propext ne_comm⟩ e) := Classical.decPred _\n    (G.edgeFinset.filter (Sym2.lift ⟨fun u v => G.degree u ≠ G.degree v,\n      fun _ _ => propext ne_comm⟩)).card = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3deed23d561f35d2b571842eda445907e3814df8",
+  "reading": {
+    "en": {
+      "contribution": "The pinned proof constructs a connected apex tree at the smallest allowed order for each allowed apex count. It verifies the minimum deletion size and shows that the index exceeds the conjectured bound. The smallest instance has seven vertices.",
+      "credit": "Akhter, Jamil, and Tomescu posed the conjecture. The Trureturing record credits GPT Pro with the counterexample construction.",
+      "motivation": "The paper asks for a sharp upper bound on the Randić index of a tree after the minimum number of vertex deletions, together with a description of equality.",
+      "statement": "Let $k\\ge 2$ and $n\\ge 4k-1$ be integers. For every finite connected simple $k$-apex tree $G$ on $n$ vertices, Akhter, Jamil, and Tomescu conjectured\n$$\nR(G)\\le \\frac n2-\\frac{5-2\\sqrt6}{6}.\n$$\nEquality holds if and only if $G\\in\\widetilde{\\mathcal G}_k^n$.",
+      "title": "Akhter–Jamil–Tomescu’s Randić conjecture for k-apex trees"
+    },
+    "zh": {
+      "contribution": "固定版本的证明对每个允许的顶点删除数，在最小允许阶数上构造一棵连通的顶树。证明核对最小删除数，并验证指数严格超过猜想上界。最小例子有七个顶点。",
+      "credit": "Akhter、Jamil 和 Tomescu 提出猜想。Trureturing 的原记录将反例构造归功于 GPT Pro。",
+      "motivation": "原文考察最少删除指定数量顶点后成为树的图，要求确定其 Randić 指数的尖锐上界并刻画等号情形。",
+      "statement": "设 $k\\ge 2$、$n\\ge 4k-1$ 为整数。Akhter、Jamil 与 Tomescu 猜想，对每个有 $n$ 个顶点的有限连通简单 $k$-顶树 $G$，都有\n$$\nR(G)\\le \\frac n2-\\frac{5-2\\sqrt6}{6}.\n$$\n等号成立当且仅当 $G\\in\\widetilde{\\mathcal G}_k^n$。",
+      "title": "Akhter–Jamil–Tomescu 的 k-顶树兰迪奇指数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound",
+  "review_scope": {
+    "boundary_cases": "The target includes n = 4k − 1, starting at n = 7 when k = 2. The smaller-deletion quantifier includes the empty set and ranges over all smaller vertex sets. The degree test in the equality family applies to every vertex, and the cardinality test counts exactly two unordered edges.",
+    "correspondence": {
+      "conclusion": "R(G) ≤ n/2 − (5 − 2√6)/6, with equality if and only if every vertex has degree two or three and exactly two edges join vertices of unequal degrees.",
+      "correspondence": "The Lean target obtains n from Fintype.card V, uses Mathlib SimpleGraph and induced subgraphs, and places the inequality and the equality biconditional in a conjunction under the same hypotheses.",
+      "definitions": "A k-apex tree has minimum vertex-deletion size k among induced tree complements. The Randić index counts each unordered edge once with the reciprocal square root of its degree product.",
+      "hypotheses": "Every finite connected simple graph G of order n satisfying k ≥ 2, n ≥ 4k − 1, and the k-apex condition.",
+      "reviewer": "site-review-FElFTsRi_qqxLATwfT7oN3R-f5-YjVMex9nYGk6pPsg",
+      "scope": "Frozen 2D02 revision 1 is the complete positive statement of Conjecture 1. The stored English and Simplified Chinese readings present that statement. [Frozen README](https://github.com/lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound/blob/3deed23d561f35d2b571842eda445907e3814df8/README.md) [Frozen Lean target](https://github.com/lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound/blob/3deed23d561f35d2b571842eda445907e3814df8/lean/targets/proposition/Target.lean)",
+      "source_statement": "Akhter, Jamil, and Tomescu state Conjecture 1 in Section 2, p. 5 of arXiv:1512.02127v1. Section 1, pp. 1–2 fixes the graph and index conventions. The opening of Section 2, p. 4 defines the equality family. [Conjecture 1](https://arxiv.org/pdf/1512.02127v1#page=5) [Graph and index definitions](https://arxiv.org/pdf/1512.02127v1#page=2) [Equality family](https://arxiv.org/pdf/1512.02127v1#page=4)"
+    },
+    "dependencies": "The frozen target imports Mathlib. The paper supplies the original conjecture and definitions. The written construction and pinned formal theorem supply evidence for the negation. [Written refutation](https://github.com/the-omega-institute/trureturing/issues/44934) [Pinned Lean refutation](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/BoundedDegree/AkhterApexRandicRefutation.lean#L489-L521)",
+    "domains": "The finite vertex type V carries explicit Fintype and DecidableEq instances. Each simple graph carries an explicit DecidableRel instance for adjacency. Every finite vertex set can be relabeled onto Fin n, preserving all the graph quantities in the statement. The bounds on n and k put both in the natural-number range, and the index and bound take values in ℝ.",
+    "nonvacuity": "At each k ≥ 2 the cited family is connected, has minimum tree-deletion size k, realizes the minimum order, and strictly exceeds the proposed bound. The degree-profile side is realized at k = 2 and n = 7 by replacing one edge of K₄ with a path that inserts three vertices.",
+    "preparer": "site-publication-3deed23d561f35d2b571842eda445907e3814df8",
+    "reviewer": "site-review-FElFTsRi_qqxLATwfT7oN3R-f5-YjVMex9nYGk6pPsg",
+    "source_sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce",
+    "target_digest": "33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Naveed Akhter",
+      "Muhammad Kamran Jamil",
+      "Ioan Tomescu"
+    ],
+    "locator": "arXiv:1512.02127v1, Section 2, Conjecture 1, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Akhter, Jamil, and Tomescu posed Conjecture 1. Trureturing issue #44934 records a written refutation and credits GPT Pro with the construction. The pinned Trureturing Lean development formalizes the same family.",
+    "revision": "3deed23d561f35d2b571842eda445907e3814df8",
+    "sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce"
+  },
+  "source_digest": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce",
+  "sources": {
+    "README.md": {
+      "sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset SimpleGraph\nopen scoped BigOperators\n\n/-- Vertex deletion is the induced graph on the complement of the removed set. -/\nabbrev randicApexDelete {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (removed : Finset V) :=\n  G.induce (↑(removedᶜ) : Set V)\n\n/-- The source paper's deletion-minimality condition. -/\ndef isRandicKApexTree {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  (∃ S : Finset V, S.card = k ∧ (randicApexDelete G S).IsTree) ∧\n    ∀ S : Finset V, S.card < k → ¬ (randicApexDelete G S).IsTree\n\n/-- Each unordered edge contributes the reciprocal square root of the product\nof its endpoint degrees. -/\nnoncomputable def randicApexEdgeWeight {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Sym2 V → ℝ :=\n  Sym2.lift ⟨fun u v => 1 / Real.sqrt ((G.degree u : ℝ) * G.degree v),\n    fun u v => by dsimp only; rw [mul_comm]⟩\n\nnoncomputable def randicApexIndex {V : Type*} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  ∑ e ∈ G.edgeFinset, randicApexEdgeWeight G e\n\nnoncomputable def randicApexBound (n : ℕ) : ℝ :=\n  (n : ℝ) / 2 - (5 - 2 * Real.sqrt 6) / 6\n\n/-- The equality profile in the paper, within the domain of connected\n`k`-apex trees of the specified order. -/\ndef randicApexEqualityProfile {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  (∀ v, G.degree v = 2 ∨ G.degree v = 3) ∧\n    letI : DecidablePred (fun e : Sym2 V =>\n      Sym2.lift ⟨fun u v => G.degree u ≠ G.degree v,\n        fun _ _ => propext ne_comm⟩ e) := Classical.decPred _\n    (G.edgeFinset.filter (Sym2.lift ⟨fun u v => G.degree u ≠ G.degree v,\n      fun _ _ => propext ne_comm⟩)).card = 2\n\n/-- The bound and equality characterization as stated in Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (k : ℕ), 2 ≤ k → 4 * k - 1 ≤ Fintype.card V →\n    G.Connected → isRandicKApexTree G k →\n    randicApexIndex G ≤ randicApexBound (Fintype.card V) ∧\n      (randicApexIndex G = randicApexBound (Fintype.card V) ↔ randicApexEqualityProfile G)\n",
+    "state": "preparing",
+    "target_digest": "33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627"
+  },
+  "target_id": "proposition"
+}
