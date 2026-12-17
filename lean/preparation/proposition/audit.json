@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The k ≥ 2 hypothesis makes natural subtraction in 4 * k - 1 agree with the integer expression. The order threshold is inclusive and forces at least seven vertices.",
+      "clause": "graph-domain-and-conjecture",
+      "conclusion": "The source’s inclusive bound on the Randić index and its equality biconditional are both asserted for the same graph under the same hypotheses.",
+      "definitions": "SimpleGraph supplies symmetric, loopless adjacency, and Fintype.card V supplies n. The instance binders give finite enumeration and decidability available on every finite simple graph.",
+      "dependencies": "Mathlib supplies SimpleGraph, Fintype.card, and connectedness. The hypotheses and conjuncts use the definitions in the frozen file.",
+      "hypotheses": "G is connected, 2 ≤ k, 4k − 1 ≤ n, and the induced tree-deletion minimum is k. These are the paper’s hypotheses in both stored languages.",
+      "nonvacuity": "The cited counterexample family realizes every admissible k at n = 4k − 1.",
+      "quantifiers": "The target quantifies over each finite V, every SimpleGraph V with decidable adjacency, and every natural k. Relabeling any finite graph onto Fin n preserves connectedness, induced deletion, degrees, and unordered edges, which covers the finite graph domain in the fixed universe.",
+      "scope_and_credit": "The target registers Akhter, Jamil, and Tomescu’s complete Conjecture 1. The pinned Lean result uses a strict numerical violation to refute that conjunction. [Original source](https://arxiv.org/pdf/1512.02127v1#page=5) [Lean result](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/BoundedDegree/AkhterApexRandicRefutation.lean#L489-L521)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S may be empty or may mix path and apex vertices in the refuting graph. The smaller-set condition excludes a graph already forming a tree.",
+      "clause": "minimum-vertex-deletion",
+      "conclusion": "k is exactly the minimum number of vertices whose deletion as an induced complement produces a tree.",
+      "definitions": "randicApexDelete induces the graph on the complement of the removed finset. isRandicKApexTree combines the exact-size witness and the universal minimality condition.",
+      "dependencies": "Finset complement and cardinality represent deletion and its size, and SimpleGraph.induce and IsTree encode the surviving graph and tree property.",
+      "hypotheses": "Both helpers explicitly bind {V : Type*} [Fintype V] [DecidableEq V]. The ambient graph is connected by the separate conjecture hypothesis.",
+      "nonvacuity": "Deleting the k apices of the cited graph leaves a path. Every s < k leaves at least one more edge than surviving vertices, by the degree-sum count with edges internal to S added back once.",
+      "quantifiers": "There exists a k-element Finset S whose deletion leaves a tree, and for every Finset S of cardinality strictly below k its deletion fails to leave a tree.",
+      "scope_and_credit": "The paper defines the condition on p. 2. Issue #44934 and the pinned graph_isKApexTree argument verify minimum deletion for the same witness. [Original definition](https://arxiv.org/pdf/1512.02127v1#page=2) [Written proof](https://github.com/the-omega-institute/trureturing/issues/44934)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order threshold includes the seven-vertex witness for k = 2. Its Randić index is 7/3 + 4/√12 and its conjectured bound is 8/3 + √6/3.",
+      "clause": "randic-index-and-bound",
+      "conclusion": "The target asserts the inclusive inequality R(G) ≤ n/2 − (5 − 2√6)/6.",
+      "definitions": "Sym2.lift uses commutativity of the degree product to define the weight 1/√(d(u)d(v)) on unordered pairs, and edgeFinset supplies each graph edge once. The bound casts n to ℝ and evaluates n/2 − (5 − 2√6)/6 in ℝ.",
+      "dependencies": "The frozen definitions use Mathlib edgeFinset, degree, Sym2.lift, real square root, and finite sum.",
+      "hypotheses": "Fintype and decidable adjacency permit finite enumeration. Both endpoints of an actual edge have positive degree, so every weight used in the sum has a positive denominator.",
+      "nonvacuity": "All family members have four (3,4) edges and 6k − 5 (3,3) edges. The resulting positive excess is independent of k.",
+      "quantifiers": "The sum ranges over the unordered edges of each graph in the stated domain. The weight uses the original graph’s endpoint degrees for every edge.",
+      "scope_and_credit": "Page 2 fixes the weight and p. 5 fixes the bound. The cited public theorem derives ¬ claim through failure of its upper-bound conjunct. [Original definition](https://arxiv.org/pdf/1512.02127v1#page=2) [Original bound](https://arxiv.org/pdf/1512.02127v1#page=5) [Pinned theorem](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/BoundedDegree/AkhterApexRandicRefutation.lean#L489-L521)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any graph with this profile, the identity n/2 − R(G) = ½∑_{uv∈E}(1/√d(u) − 1/√d(v))² follows by summing the reciprocal degrees at edge endpoints. Exactly two summands are nonzero, giving (1/√2 − 1/√3)² = (5 − 2√6)/6.",
+      "clause": "equality-profile",
+      "conclusion": "The second conjunct states equality with the bound if and only if the graph satisfies the profile. Both implications appear in the target and in both stored locales.",
+      "definitions": "randicApexEqualityProfile requires each degree to be 2 or 3 and filters edgeFinset with the symmetric endpoint-degree inequality. The cardinality of the filtered finset must equal two.",
+      "dependencies": "Finite cardinality and Mathlib’s unordered edge finset encode the asymmetric-edge count. The local Classical.decPred instance lets Finset.filter use the symmetric predicate.",
+      "hypotheses": "The outer hypotheses already impose the order and k-apex family; inside that domain the profile is exactly the remaining membership condition from p. 4.",
+      "nonvacuity": "In K₄ with one edge replaced by a path through three new vertices, the four original vertices have degree three, the three new vertices have degree two, and exactly two edges are mixed. Deleting the two original vertices off the replaced edge leaves a path. With nine original edges, deleting zero or one vertex leaves too many edges for a tree. The graph therefore realizes the equality profile at k = 2 and n = 7.",
+      "quantifiers": "For each graph already satisfying the connected n-vertex k-apex hypotheses, the condition tests every vertex and counts all unordered edges whose endpoints have unequal degrees.",
+      "scope_and_credit": "The profile comes from the opening of Section 2 and the biconditional from Conjecture 1. The formal refutation needs the upper-bound conjunct and preserves the equality clause in its claim. [Equality family](https://arxiv.org/pdf/1512.02127v1#page=4) [Pinned claim](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/BoundedDegree/AkhterApexRandicRefutation.lean#L489-L521)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "543d4fb0943a214ca6aec6982f908a0e47fa4611d7ebcdc000bc0b80c4be31c3",
+  "repository": "lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound",
+  "reviewer_operation": "site-review-FElFTsRi_qqxLATwfT7oN3R-f5-YjVMex9nYGk6pPsg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned arXiv PDF matches the local original, and its extracted text locates the finite simple connected graph convention on p. 1, deletion, asymmetric edges, the reciprocal-square-root index, and minimality on p. 2, the equality family on p. 4, and both clauses of Conjecture 1 on p. 5. Both stored locales preserve these qualifiers, the formulas, and the equality biconditional. Their titles, statements, sources, and assumptions match the publication request. The frozen README’s mathematical front matter matches the stored English entry. The five stored references and their Chinese translations reproduce the request, with the paper attributed to the three proposers, issue #44934 identified as the written refutation, and the pinned Lean file identified as the prior solution. The issue credits GPT Pro with the construction. [Paper](https://arxiv.org/pdf/1512.02127v1#page=5) [Issue #44934](https://github.com/the-omega-institute/trureturing/issues/44934)\n\nThe frozen target and README match the GitHub files byte for byte at 3deed23d561f35d2b571842eda445907e3814df8. The target also matches the Lean text embedded in both the stored admin record and the publication request, and its SHA-256 is 33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627. Both deletion helpers explicitly bind [Fintype V] and [DecidableEq V]. The main quantifier also explicitly binds these instances and [DecidableRel G.Adj]. All six helper bodies and the target proposition body match the corresponding pinned Lean bodies after renaming. The audit used source inspection and exact mathematical checks. [Frozen target](https://github.com/lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound/blob/3deed23d561f35d2b571842eda445907e3814df8/lean/targets/proposition/Target.lean)\n\nFor every k ≥ 2 the cited construction uses a path on 3k − 1 vertices and k independent apex vertices. Both path endpoints meet the first two apices, and the path interiors attach in blocks of sizes 2, 1, then k − 2 blocks of size 3. The resulting connected graph has 4k − 1 vertices and 6k − 1 edges. The first apex a₁ has degree four and all other vertices have degree three. Deleting the apices leaves the path. For any smaller deletion S of size s, the surviving edge count minus the surviving vertex count is 2k − 2s − 1_{a₁∈S} + e(S) ≥ 1, where e(S) counts edges with both endpoints in S. This counts back each edge counted twice in the deleted degree sum and excludes a tree for every s < k. The index is (6k − 5)/3 + 4/√12, so the excess over the frozen bound is (2√3 − 1 − √6)/3 > 0. Indeed, 25 > 24 gives 5 > 2√6 and thus 12 > (1 + √6)². The pinned private counterexamples theorem gives the family for all k ≥ 2, and the public theorem result : ¬ claim uses k = 2 and the first conjunct of claim to obtain the contradiction. This is the disproof direction for the same frozen statement. [Written construction](https://github.com/the-omega-institute/trureturing/issues/44934) [Lean claim and result](https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/BoundedDegree/AkhterApexRandicRefutation.lean#L489-L521)",
+  "source_digest": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce",
+  "target_id": "proposition"
+}
