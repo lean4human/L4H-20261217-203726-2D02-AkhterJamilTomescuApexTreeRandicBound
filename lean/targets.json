@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-203726-2D02-AkhterJamilTomescuApexTreeRandicBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "33f460a8a1ab99aebc29bd0a49e8eca53d3b26f7ee0436af5cc145a3613c0627",
+      "source": {
+        "revision": "3deed23d561f35d2b571842eda445907e3814df8",
+        "path": "README.md",
+        "sha256": "f3737310253d1501cf246b9ab60d11e4fff8a9e08a0c6e992d8ee9129b8b2fce",
+        "authors": [
+          "Naveed Akhter",
+          "Muhammad Kamran Jamil",
+          "Ioan Tomescu"
+        ],
+        "locator": "arXiv:1512.02127v1, Section 2, Conjecture 1, p. 5.",
+        "prior_credit": "Akhter, Jamil, and Tomescu posed Conjecture 1. Trureturing issue #44934 records a written refutation and credits GPT Pro with the construction. The pinned Trureturing Lean development formalizes the same family."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 2$ and $n\\ge 4k-1$ be integers. For every finite connected simple $k$-apex tree $G$ on $n$ vertices, Akhter, Jamil, and Tomescu conjectured\n$$\nR(G)\\le \\frac n2-\\frac{5-2\\sqrt6}{6}.\n$$\nEquality holds if and only if $G\\in\\widetilde{\\mathcal G}_k^n$.",
+          "title": "Akhter–Jamil–Tomescu’s Randić conjecture for k-apex trees",
+          "value": "Record both the upper bound and its equality characterization. The Trureturing proof verifies the minimum deletion size and a strict violation of the bound at the smallest admissible order for every apex count allowed by the conjecture."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$、$n\\ge 4k-1$ 为整数。Akhter、Jamil 与 Tomescu 猜想，对每个有 $n$ 个顶点的有限连通简单 $k$-顶树 $G$，都有\n$$\nR(G)\\le \\frac n2-\\frac{5-2\\sqrt6}{6}.\n$$\n等号成立当且仅当 $G\\in\\widetilde{\\mathcal G}_k^n$。",
+          "title": "Akhter–Jamil–Tomescu 的 k-顶树兰迪奇指数猜想",
+          "value": "准确记录上界及其等号刻画。对于猜想允许的每个顶点删除数，Trureturing 的证明都在允许的最小阶数上构造反例，核实其最小删除数，并证明其指数严格超过猜想上界。"
+        }
+      }
+    }
+  }
 }
